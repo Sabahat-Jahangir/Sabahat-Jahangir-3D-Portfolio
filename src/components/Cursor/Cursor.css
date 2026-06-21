@@ -1,0 +1,131 @@
+/* ===== The main cursor: a shiny, twinkling star ===== */
+.cursor-main {
+  --size: 0px;
+  position: fixed;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50px;
+  pointer-events: none;
+  z-index: 99;
+  /* difference blending guarantees the shine always contrasts the background */
+  mix-blend-mode: difference;
+  transition: top 0.3s ease-out, left 0.3s ease-out, width 0.3s ease-out,
+    height 0.3s ease-out;
+}
+
+/* the 4-point sparkle shape */
+.cursor-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0%,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0% 50%,
+    40% 40%
+  );
+  filter: drop-shadow(0 0 8px rgba(190, 215, 255, 0.95))
+    drop-shadow(0 0 16px rgba(120, 170, 255, 0.6));
+  animation: cursorTwinkle 1.8s ease-in-out infinite;
+}
+
+/* soft round glow halo around the star */
+.cursor-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(180, 210, 255, 0.35) 0%,
+    rgba(180, 210, 255, 0) 70%
+  );
+}
+
+@keyframes cursorTwinkle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(45deg) scale(0.78);
+    opacity: 0.8;
+  }
+}
+
+/* ===== Hover-over-icons: keep the original wrap-the-icon behavior ===== */
+.cursor-icons {
+  top: 10px;
+  left: 10px;
+  height: calc(var(--cursorH) - 20px);
+  transition: all 0.5s ease-out, height 0.5s ease-in-out;
+}
+.cursor-icons::before {
+  display: none; /* hide the star while it wraps an icon */
+}
+.cursor-icons::after {
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(230, 195, 255, 0.85);
+  box-shadow: 0px 0px 30px 0px rgb(175, 131, 255);
+}
+
+.cursor-disable {
+  --size: 0px;
+}
+
+/* ===== The trail: little shines left behind the star ===== */
+.cursor-trail-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 98;
+}
+
+.cursor-trail-dot {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  clip-path: polygon(
+    50% 0%,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0% 50%,
+    40% 40%
+  );
+  filter: drop-shadow(0 0 6px rgba(170, 205, 255, 0.9));
+  animation: cursorTrailFade 0.85s ease-out forwards;
+}
+
+@keyframes cursorTrailFade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(160deg);
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  .cursor-main {
+    --size: 50px;
+  }
+  .cursor-disable {
+    --size: 0px;
+  }
+}

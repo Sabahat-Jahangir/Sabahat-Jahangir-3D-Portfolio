@@ -1,0 +1,236 @@
+.header {
+  display: flex;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  justify-content: space-between;
+  padding: 20px 0px;
+  margin-bottom: -100px;
+  box-sizing: border-box;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  z-index: 9999;
+}
+
+.header ul {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: end;
+}
+
+.header ul li {
+  margin-left: 0px;
+  letter-spacing: 1px;
+  color: #ccc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navbar-connect {
+  display: none !important;
+}
+
+.navbar-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ===== TRADITIONAL PORTFOLIO BUTTON ===== */
+.portfolio-btn-wrapper {
+  margin-left: 10px;
+}
+
+.portfolio-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+/* Neon shine effect */
+.portfolio-btn .btn-shine {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(0, 255, 255, 0.3) 45%,
+    rgba(255, 0, 255, 0.3) 55%,
+    transparent 70%
+  );
+  animation: shine 3s ease-in-out infinite;
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.portfolio-btn .btn-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Neon glow on hover */
+.portfolio-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  border-color: rgba(0, 255, 255, 0.6);
+  box-shadow: 
+    0 0 25px rgba(0, 255, 255, 0.3),
+    0 0 50px rgba(0, 255, 255, 0.1),
+    0 0 80px rgba(255, 0, 255, 0.1),
+    inset 0 0 25px rgba(0, 255, 255, 0.1);
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+}
+
+/* Additional pulse glow animation */
+.portfolio-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+  background-size: 300% 300%;
+  animation: borderGlow 4s ease-in-out infinite;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.portfolio-btn:hover::before {
+  opacity: 1;
+}
+
+.portfolio-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  z-index: -1;
+}
+
+.portfolio-btn:hover::after {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+}
+
+/* Keyframe animations */
+@keyframes shine {
+  0% {
+    transform: rotate(25deg) translateX(-100%);
+  }
+  30% {
+    transform: rotate(25deg) translateX(0%);
+  }
+  70% {
+    transform: rotate(25deg) translateX(0%);
+  }
+  100% {
+    transform: rotate(25deg) translateX(100%);
+  }
+}
+
+@keyframes borderGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Responsive styles */
+@media only screen and (min-width: 500px) {
+  .header {
+    padding: 20px 0px;
+  }
+
+  .header ul {
+    flex-direction: row;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .header ul li {
+    color: #eae5ec;
+  }
+
+  .navbar-title {
+    font-size: 16px;
+  }
+
+  .portfolio-btn {
+    font-size: 13px;
+    padding: 8px 18px;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .navbar-connect {
+    display: block;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .header {
+    padding: 35px 0px;
+  }
+
+  .header ul {
+    column-gap: 30px;
+    font-size: 15px;
+  }
+
+  .navbar-connect {
+    font-size: 16px;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .portfolio-btn {
+    font-size: 14px;
+    padding: 10px 24px;
+  }
+}
+
+/* Mobile responsiveness for portfolio button */
+@media only screen and (max-width: 499px) {
+  .portfolio-btn {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+  
+  .portfolio-btn .btn-text {
+    font-size: 11px;
+  }
+}
