@@ -31,16 +31,20 @@ const Navbar = () => {
 
     const links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const elem = e.currentTarget as HTMLAnchorElement;
-          const section = elem.getAttribute("data-href");
-          if (section) smoother.scrollTo(section);
-        }
-      });
-    });
+    const element = elem as HTMLAnchorElement;
+    element.addEventListener("click", (e) => {
+    if (window.innerWidth > 1024) {
+      const elem = e.currentTarget as HTMLAnchorElement;
+
+      // Skip external links — let them open normally
+      if (elem.target === "_blank" || !elem.getAttribute("data-href")) return;
+
+      e.preventDefault();
+      const section = elem.getAttribute("data-href");
+      if (section) smoother.scrollTo(section);
+    }
+  });
+});
 
     return () => {
       smoother.destroy();
