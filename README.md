@@ -423,24 +423,13 @@ touch src/components/NewSection/NewSection.module.css
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Dr. Anwar Shah** — Research mentorship in AI Security & RAG Systems
 - **FAST NUCES** — Academic foundation and research support
 - **Google** — Cybersecurity Professional Certificate program
 - **Framer Motion** — Smooth, declarative animation system
 - **Three.js & React Three Fiber** — 3D character rendering pipeline
-
----
-
-## 🎯 Current Focus
-
-```
-● ACTIVE   Research Assistant @ FAST NUCES — AI Security & RAG Systems
-○          AWS Cloud Infrastructure specialization
-○          Google Cybersecurity Professional Certificate (6-month)
-○          Final year BS Computer Science — Graduating June 2026
-```
 
 ---
 
@@ -469,8 +458,4 @@ touch src/components/NewSection/NewSection.module.css
 ║              All rights reserved                 ║
 ╚══════════════════════════════════════════════════╝
 ```
-
-[![GitHub followers](https://img.shields.io/github/followers/sabahat-jahangir?style=for-the-badge&logo=github&logoColor=white&labelColor=020c10&color=00ffcc)](https://github.com/sabahat-jahangir)
-[![GitHub stars](https://img.shields.io/github/stars/sabahat-jahangir/Sabahat-Jahangir-3D-Portfolio?style=for-the-badge&logo=github&logoColor=white&labelColor=020c10&color=a855f7)](https://github.com/sabahat-jahangir/Sabahat-Jahangir-3D-Portfolio/stargazers)
-
 </div>
